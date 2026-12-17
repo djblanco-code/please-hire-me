@@ -1,0 +1,203 @@
+{
+  "_readme": "Every knob the agent obeys. Full docs: README.md#settings.",
+  "run": {
+    "max_applications_per_run": 10,
+    "_max_note": "Applications per session. 10 keeps each session short, which is much faster and cheaper than one long session (a long session re-reads its whole history on every step). ./run.sh N overrides; 0 = no cap.",
+    "one_application_per_company_per_run": false,
+    "same_day_company_freeze": false,
+    "max_applications_per_company_lifetime": 2,
+    "pause_company_while_interviewing": true,
+    "interview_tracker_path": "",
+    "model": "sonnet",
+    "_model_note": "Model for headless runs (run.sh / scheduled). sonnet uses far less of your plan than opus and is plenty for form filling. Empty = your account default.",
+    "_freeze_note": "Off: a second role at a company the same day is allowed. The lifetime cap of 2 per company still applies, and the best-fit role is taken first."
+  },
+  "schedule": {
+    "frequency": "manual",
+    "_frequency_options": "manual | hourly | every-2-hours | every-3-hours | every-6-hours | daily | weekdays"
+  },
+  "targets": {
+    "roles": [
+      "software engineer",
+      "software engineer II",
+      "full stack engineer",
+      "product engineer",
+      "backend engineer",
+      "forward deployed engineer",
+      "platform engineer",
+      "infrastructure engineer",
+      "site reliability engineer (SRE)",
+      "devops / cloud engineer",
+      "distributed systems engineer",
+      "data engineer",
+      "ML / AI engineer (applied, software-focused)",
+      "software engineer in test / test automation (SDET)",
+      "security engineer (software-focused)",
+      "developer tools / developer experience engineer"
+    ],
+    "seniority": [
+      "early-career",
+      "mid-level"
+    ],
+    "_seniority_note": "Early-career/mid-level hire. Set to [\"new-grad\",\"internship\"] for a student. New-grad/campus and intern postings are dropped when absent.",
+    "max_years_experience_required": 5,
+    "locations": [
+      "Remote (US)"
+    ],
+    "_locations_note": "Every place you would work. Any city works, e.g. \"Atlanta, GA\" (matched by its name; add a pattern under search.location_patterns for suburbs). \"Remote (US)\" means US-remote.",
+    "min_annual_comp_usd": 120000,
+    "_min_annual_comp_note": "Floor is BASE salary and passes when the posted band's TOP reaches it Jobs with no posted pay are applied to.",
+    "internship_min_hourly_usd": 0,
+    "count_equity_toward_comp": false,
+    "prestige_note": "One or two sentences on what makes a company worth your time. Used as a judgment gate when a posting lists no pay.",
+    "priority_companies": [],
+    "skip_companies": [],
+    "skip_notes": [
+      "Skip titles above your level (Senior, Staff, Lead, Principal, and Manager when you are not looking for manager roles)."
+    ],
+    "_roles_note": "The default software-engineering search and its adjacent roles. Still skipped by collector.title_exclude: iOS/Android/mobile, embedded/firmware/hardware, analytics engineer, data scientist, research scientist, IT/support, network engineer, sales/solutions engineer. Setup rewrites roles, title_exclude and search for any other field.",
+    "_skip_notes_note": "Plain-English notes added to every run's instructions. Setup rewrites them for your field (a product manager keeps 'Manager' titles)."
+  },
+  "eligibility": {
+    "needs_visa_sponsorship": false,
+    "us_person_only_roles_ok": true,
+    "earliest_start": "",
+    "latest_start": "",
+    "graduation": "",
+    "_graduation_note": "Students: your graduation month and year. Leave empty if you have graduated."
+  },
+  "channels": {
+    "allowed_ats": [
+      "greenhouse",
+      "lever",
+      "ashby",
+      "workable",
+      "company career portal"
+    ],
+    "blocked_aggregators": [
+      "handshake",
+      "linkedin easy apply",
+      "simplify",
+      "indeed quick apply"
+    ],
+    "signed_in_portals": []
+  },
+  "broker": {
+    "gmail_account": "",
+    "signup_email_pattern": "",
+    "keychain_service": "jobapply-gmail-imap",
+    "_broker_note": "Optional. On Windows the app password goes in Windows Credential Manager: in your own PowerShell run `cmdkey /generic:jobapply-gmail-imap /user:<gmail> /pass` and type it at the hidden prompt. Check with `python3 scripts/code_broker.py check`."
+  },
+  "safety": {
+    "never_create_accounts": true,
+    "never_solve_interactive_captcha": true,
+    "never_fabricate_a_fact": true,
+    "screenshot_every_submit": true,
+    "require_log_before_submit": true
+  },
+  "integrations": {
+    "post_run_script": ""
+  },
+  "collector": {
+    "_readme": "scripts/collect.py: finds, vets and saves leads with no Claude usage. run.sh runs it before every session.",
+    "jobdatalake_queries": [
+      "software engineer",
+      "full stack engineer",
+      "backend engineer",
+      "product engineer",
+      "forward deployed engineer",
+      "platform engineer",
+      "infrastructure engineer",
+      "site reliability engineer",
+      "devops engineer",
+      "data engineer",
+      "machine learning engineer",
+      "ai engineer",
+      "software engineer in test",
+      "distributed systems",
+      "developer tools"
+    ],
+    "jobdatalake_posted_within": "7d",
+    "jobdatalake_max_calls": 45,
+    "max_enrich_per_run": 1500,
+    "stale_after_days": 150,
+    "title_exclude": "\\banalytics engineer|data scientist|research scientist|\\bios\\b|android|mobile|embedded|firmware|hardware|electrical|mechanical|network engineer|sales engineer|solutions? engineer|support|\\bit engineer|devrel|developer relations|developer advocate|robotics|silicon|\\basic\\b|\\bfpga\\b|manual|solutions? (architect|consultant)|\\brvp\\b|vice president|account (manager|executive)|customer success|sales|recruit|partner (manager|engineer)|mission engineer|information extraction|model test|research (associate|engineer)|it (operations|ops)|trader|quant(itative)? (researcher|developer)|\\bgtm\\b|go.to.market|revenue|marketing|growth engineer|\\bcontract(or)?\\b|temporary|freelance|part.?time",
+    "route_required_self_id_to_you": false,
+    "_self_id_note": "false means the agent fills self-ID dropdowns from config/profile.json when config/answers.md (Standing rules) authorizes it; otherwise it picks decline. true sends every form with REQUIRED self-ID to 'Apply yourself'.",
+    "blocking_question_patterns": [],
+    "_blocking_note": "Regex patterns for required questions that should send a job to you before the agent opens it. Usually empty: the learning loop (scripts/learn.py) handles new questions.",
+    "jobdatalake_min_hours": 3,
+    "min_minutes_between_runs": 20,
+    "_interval_note": "collect.py skips itself if it ran within this many minutes (--force overrides), so sessions can call it whenever the pool runs dry.",
+    "min_fit": 55,
+    "_min_fit_note": "Leads scoring under this (0-100, scripts/fit.py) are skipped before the agent can claim them: off-target roles waste claims and tokens.",
+    "_stale_note": "Older open postings stay in the queue but are worked LAST (fresh first, then best fit); only postings over this many days old are dropped.",
+    "jobdatalake_api_key": "",
+    "_jobdatalake_key_note": "Optional, free account at https://www.jobdatalake.com/register (100 credits a month). YOU paste the key here yourself; never give it to the chat. Without it the collector still searches thousands of company job boards.",
+    "jobdatalake_rest_queries": [
+      "software engineer"
+    ],
+    "_rest_queries_note": "Search phrases for the JobDataLake key above (one credit per page). Setup writes your field's titles and adjacent roles here and in jobdatalake_queries.",
+    "jobdatalake_rest_min_hours": 48,
+    "jobdatalake_monthly_credits": 100,
+    "jobdatalake_rest_max_calls": 12,
+    "_jobdatalake_credits_note": "A free JobDataLake account has 100 credits a month; each search page costs 1. These defaults keep it inside that: search at most every 48 hours, at most 12 pages a run, and stop for the month at 100. Keep jobdatalake_rest_queries to 2-4 broad phrases on the free plan (each phrase x each location costs at least 1 a run). A paid plan: set jobdatalake_monthly_credits to its size, or 0 for no limit, and jobdatalake_rest_min_hours to 0."
+  },
+  "search": {
+    "_readme": "Who this search is for. Setup fills it from your answers and resume; every key is optional (scripts/search_profile.py documents them). Leave title_include empty to use the built-in software-engineering titles.",
+    "field": "software engineering",
+    "adjacent_roles": [],
+    "_adjacent_note": "Titles next to your field that you said yes to during setup (for a product manager: product owner, technical program manager, product operations, associate product manager). title_include and collector.jobdatalake_queries must cover them.",
+    "title_include": "",
+    "title_reject": "",
+    "title_points": [],
+    "skills_have": {},
+    "skills_gaps": {},
+    "required_gaps": {},
+    "core_skills": "",
+    "location_patterns": {},
+    "home_state": "",
+    "home_state_label": "",
+    "portal_queries": [],
+    "_example_product_manager": {
+      "field": "product management",
+      "adjacent_roles": [
+        "product owner",
+        "associate product manager",
+        "technical program manager",
+        "program manager",
+        "product operations",
+        "product analyst"
+      ],
+      "title_include": "product manager|product owner|program manager|product operations|product analyst|\\bapm\\b",
+      "title_reject": "senior|\\bsr\\b|principal|director|head of|\\bvp\\b|staff|group product|\\blead\\b|intern",
+      "title_points": [
+        [
+          "product manager|\\bapm\\b",
+          25
+        ],
+        [
+          "product owner|program manager",
+          22
+        ],
+        [
+          "product operations|product analyst",
+          18
+        ]
+      ],
+      "skills_have": {
+        "roadmap": "roadmaps",
+        "\\bsql\\b": "SQL",
+        "a/b test|experiment": "experimentation",
+        "jira": "Jira",
+        "figma": "Figma"
+      },
+      "skills_gaps": {},
+      "required_gaps": {},
+      "core_skills": "",
+      "job_function": "product"
+    },
+    "job_function": "",
+    "_job_function_note": "JobDataLake department for your field: eng | data | design | sales | ops | marketing | security | product | finance | hr | legal | other. Empty = eng."
+  }
+}
